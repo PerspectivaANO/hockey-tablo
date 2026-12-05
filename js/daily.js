@@ -73,6 +73,7 @@ export function dailyTile() {
 export function inviteTile() {
   const n = S.me ? S.me.invitedPlayed || 0 : 0;
   return h("button", { type: "button", class: "tile invite", onclick: () => S.go("invite") },
-    h("span", {}, h("b", {}, "Позвать своих"), h("small", {}, `+5 шайб к банку за каждого, кто сыграет · пришло ${n}`)),
+    h("span", {}, h("b", {}, "Позвать своих"), h("small", {},
+      (Date.now() < Date.parse("2026-12-31T21:00:00Z") ? "+100 золотых шайб за каждого, кто сыграет" : "+5 шайб к банку за каждого, кто сыграет") + ` · пришло ${n}`)),
     h("span", { class: "chev", "aria-hidden": "true" }, "›"));
 }

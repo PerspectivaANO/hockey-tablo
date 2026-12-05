@@ -23,6 +23,10 @@ main{flex:1}
 .brand{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
 .puck-bal{display:flex;align-items:center;gap:6px;font-family:var(--font-display);font-size:19px;font-variant-numeric:tabular-nums}
 .puck{width:13px;height:9px;border-radius:50%;background:var(--ink);display:inline-block;flex:none}
+/* Золотые шайбы (подарок акции, не сгорают): золотая шайба и золотая цифра рядом с обычными */
+.bal-row{display:flex;align-items:center;justify-content:flex-end;gap:12px}
+.puck.gold{background:linear-gradient(180deg,#F8DA7A,#D9A21B);box-shadow:0 0 0 1px #B8860B,0 1px 3px rgba(168,118,27,.55)}
+.puck-bal.gold{color:var(--gold)}
 .sub{font-size:11.5px;color:var(--muted);letter-spacing:.03em;text-transform:uppercase;font-family:var(--font-display)}
 .screen{padding:14px 16px 24px}
 .made{text-align:center;padding:14px 12px 16px;font-size:11.5px}
@@ -141,6 +145,9 @@ tr[data-z="down"] td:first-child{box-shadow:inset 3px 0 0 var(--red)}
 .toast.err{background:var(--red);color:#fff}
 .note{font-size:11.5px;color:var(--muted);margin:9px 0 0;line-height:1.4}
 .empty{text-align:center;padding:26px 10px;color:var(--muted);font-size:13px;line-height:1.45}
+/* Пустая лента: кнопки перехода в другие группы того же возраста, где матчи есть */
+.empty-links{display:flex;flex-direction:column;gap:8px;align-items:stretch;padding:0 6px 18px;text-align:center}
+.empty-links .note{margin:0 0 2px}
 
 .field{display:block;width:100%;font:inherit;font-size:15px;color:var(--ink);background:var(--panel);border:1px solid var(--frost);border-radius:10px;padding:10px}
 textarea.field{min-height:74px;resize:vertical}

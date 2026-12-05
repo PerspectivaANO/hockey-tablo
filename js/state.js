@@ -113,7 +113,14 @@ export function paintHeader() {
   const bal = document.getElementById("bal");
   const sub = document.getElementById("subline");
   const me = S.me;
-  bal.textContent = me && me.pucks ? String(me.pucks.left) : "—";
+  // Обычные шайбы тура и золотые (подарок, не сгорают) показываем отдельно; «left» на сервере — их сумма
+  bal.textContent = me && me.pucks ? String(me.pucks.regularLeft ?? me.pucks.left) : "—";
+  const goldWrap = document.getElementById("goldWrap");
+  const gold = me && me.gold ? me.gold : 0;
+  if (goldWrap) {
+    goldWrap.hidden = gold <= 0;
+    document.getElementById("goldBal").textContent = String(gold);
+  }
   sub.textContent = me ? `Тур ${me.tour.number} · банк шайб` : "Табло";
 }
 

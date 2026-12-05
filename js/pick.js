@@ -48,7 +48,9 @@ function draw(root, m, lg, banks, history) {
   const optByKey = new Map(m.options.map((o) => [o.key, o]));
   // Банк у каждого тура свой. Если у этого тура банка ещё нет, он будет выдан при первом броске: 100 шайб.
   const tourBank = banks[String(m.tour)];
-  const left = tourBank ? tourBank.left : 100;
+  const gold = tourBank ? tourBank.gold || 0 : (S.me && S.me.gold) || 0;
+  // left — обычные шайбы тура плюс золотые (подарок, общие на все туры); обычные тратятся первыми
+  const left = tourBank ? tourBank.left : 100 + gold;
   const spendDraft = () => [...draft.values()].reduce((a, b) => a + b, 0);
   const bonus = 1 + Math.min(35, S.me.bonusPct || 0) / 100 + (m.isDerby ? 0.5 : 0);
 
@@ -136,7 +138,7 @@ function draw(root, m, lg, banks, history) {
       h("div", {}, countdown(m))),
     historyBlock({ history, m, year: lg.birthYear, open: histOpen, onToggle: () => { histOpen = !histOpen; redraw(); } }),
     tourLocked ? h("p", { class: "note" }, "Бросать на этот матч пока нельзя: его тур откроется, когда будет сыгран текущий.") : null,
-    h("p", { class: "stitle" }, h("span", {}, "Шаг 1 · что предсказываете"), h("span", {}, m.tour ? `банк тура ${m.tour}: ${left}` : `в банке ${left}`)),
+    h("p", { class: "stitle" }, h("span", {}, "Шаг 1 · что предсказываете"), h("span", {}, (m.tour ? `банк тура ${m.tour}: ${left}` : `в банке ${left}`) + (gold > 0 ? `, из них золотых ${gold}` : ""))),
     markets.map((mk) => h("div", { class: "mkt" },
       h("p", {}, mk.title),
       h("div", { class: `opts c${mk.c}` }, mk.opts.map(([k, label]) => {

@@ -65,5 +65,6 @@ export async function renderMine(root) {
       h("input", { type: "checkbox", checked: !S.me || S.me.notify !== false,
         onchange: async (e) => { const el = e.target; el.disabled = true; el.checked = await setNotify(el.checked); el.disabled = false; } }),
       h("span", {}, "Присылать итоги бросков в Телеграм")),
-    h("p", { class: "note" }, `Банк тура — ${p ? pucks(p.granted) : "ещё не выдан"}. В понедельник он обнуляется и выдаётся заново.`));
+    h("p", { class: "note" }, `Банк тура — ${p ? pucks(p.granted) : "ещё не выдан"}. В понедельник он обнуляется и выдаётся заново.`),
+    p && p.gold > 0 ? h("p", { class: "note gold-note" }, `Золотые шайбы — ${pucks(p.gold)}: подарок акции, они не сгорают в понедельник и тратятся после обычных.`) : null);
 }

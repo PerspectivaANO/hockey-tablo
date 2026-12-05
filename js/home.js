@@ -3,7 +3,7 @@ import { h, mount } from "./dom.js";
 import { clubKey, teamName, whenText, fmtMult, dayHeader, dayKey } from "./format.js";
 import { SOURCE_NAME, shortOption } from "./labels.js";
 import { leaguePicker, leagueHead } from "./picker.js";
-import { S, countdown, league, myClubKeys, myTeamIds } from "./state.js";
+import { S, countdown, league, myClubKeys, myTeamIds, saveChoice } from "./state.js";
 import { dailyTile, inviteTile } from "./daily.js";
 import { remindTile } from "./remind.js";
 import { scoreLine } from "./scorepick.js";
@@ -64,6 +64,28 @@ export function matchCard(m, lg, onOpen) {
 const PAGE = 10;
 
 /**
+ * Пустая лента «Ближайшие»: объясняем, почему (федерация ещё не объявила следующий этап) и ведём в другие группы этого возраста,
+ * где игры уже есть. Сервер присылает дату последнего матча группы и такие группы в `empty`.
+ */
+function emptyUpcoming(info, root) {
+  const lg = league();
+  const source = SOURCE_NAME[(lg && lg.federation) || "fhm"] || "федерации";
+  const last = info && info.lastPlayedAt
+    ? ` Последний матч группы сыгран ${new Date(info.lastPlayedAt).toLocaleDateString("ru-RU", { day: "numeric", month: "long", timeZone: "Europe/Moscow" })}.`
+    : "";
+  const others = (info && info.others) || [];
+  return h("div", {},
+    h("p", { class: "empty" }, `В этой группе ближайших матчей пока нет.${last} Расписание следующего этапа ${source} ещё не опубликовала. Как только оно будет опубликовано, мы его разместим.`),
+    others.length > 0
+      ? h("div", { class: "empty-links" },
+        h("p", { class: "note" }, "Игры сейчас есть в других группах этого возраста:"),
+        others.map((o) => h("button", { type: "button", class: "cta ghost small",
+          onclick: () => { S.leagueId = o.leagueId; saveChoice(); renderHome(root); } },
+          `${o.title}: впереди ${o.upcoming}`)))
+      : null);
+}
+
+/**
  * Лента матчей группы. «Ближайшие» — все предстоящие подряд по датам, как на сайте ФХМ:
  * у групп разные игровые недели (Первая и Вторая играют через неделю), поэтому
  * показывать одну календарную неделю нельзя — часть групп осталась бы без матчей.
@@ -98,9 +120,8 @@ export async function renderHome(root) {
     const { matches, hasMore } = r.data;
     if (offset === 0) list.replaceChildren();
     if (offset === 0 && matches.length === 0) {
-      return mount(list, h("p", { class: "empty" }, S.scope === "results"
-        ? "Сыгранных матчей в этой группе пока нет."
-        : `Ближайших матчей в этой группе нет: календарь ${SOURCE_NAME[(league() && league().federation) || "fhm"] || "федерации"} пока пуст. Мы обновляем его каждые сутки.`));
+      if (S.scope === "results") return mount(list, h("p", { class: "empty" }, "Сыгранных матчей в этой группе пока нет."));
+      return mount(list, emptyUpcoming(r.data.empty, root));
     }
     for (const m of matches) {
       // Перенесённые матчи сервер отдаёт после ближайших: под одним заголовком, без разбивки по старым датам.
