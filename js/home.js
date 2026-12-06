@@ -33,6 +33,7 @@ export function matchCard(m, lg, onOpen) {
   const tags = h("div", {},
     postponed ? h("span", { class: "tag late" }, "Перенесён") : null,
     m.isDerby ? h("span", { class: "tag" }, "Матч тура") : null,
+    m.isDerby ? h("span", { class: "tag x2" }, "Очки ×2") : null,
     isMine ? h("span", { class: "tag mine" }, "Моя команда") : null,
     isClub ? h("span", { class: "tag club" }, "Наши ребята") : null,
     m.technical ? h("span", { class: "tag sens" }, "Тех. поражение") : null);

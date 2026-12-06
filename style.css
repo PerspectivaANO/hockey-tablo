@@ -76,6 +76,8 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .tag.mine{background:var(--red)}
 .tag.club{background:#e0a800;color:#1a1a1a}
 .tag.sens{background:var(--blue)}
+/* Наклейка «Очки ×2» на «Матче тура»: яркая золотая, крупнее обычных меток */
+.tag.x2{background:linear-gradient(180deg,#F8DA7A,#D9A21B);color:#1a1a1a;font-size:11px;font-weight:700;box-shadow:0 0 0 1px #B8860B}
 .cd{font-family:var(--font-display);font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
 .cd.soon{color:var(--red)}
 .cd.shut{color:var(--muted)}

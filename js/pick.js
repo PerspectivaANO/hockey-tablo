@@ -52,7 +52,8 @@ function draw(root, m, lg, banks, history) {
   // left — обычные шайбы тура плюс золотые (подарок, общие на все туры); обычные тратятся первыми
   const left = tourBank ? tourBank.left : 100 + gold;
   const spendDraft = () => [...draft.values()].reduce((a, b) => a + b, 0);
-  const bonus = 1 + Math.min(35, S.me.bonusPct || 0) / 100 + (m.isDerby ? 0.5 : 0);
+  // «Матч тура»: все очки ×2 (с учётом бонуса из вопроса дня), как считает сервер
+  const bonus = (1 + Math.min(35, S.me.bonusPct || 0) / 100) * (m.isDerby ? 2 : 1);
 
   const redraw = () => draw(root, m, lg, banks, history);
   const existing = (k) => (bets.get(k) ? bets.get(k).stake : 0);
@@ -132,7 +133,8 @@ function draw(root, m, lg, banks, history) {
   mount(root, h("section", { class: "screen" },
     h("button", { type: "button", class: "cta ghost small back", onclick: () => { S.pick = null; S.render(); } }, "← Назад"),
     h("div", { class: "tile" },
-      m.isDerby ? h("span", { class: "tag" }, "Матч тура · +50% очков") : null,
+      m.isDerby ? h("span", { class: "tag" }, "Матч тура") : null,
+      m.isDerby ? h("span", { class: "tag x2" }, "Очки ×2") : null,
       h("div", { class: "sub" }, `${whenText(m.startsAt, m.day)}`),
       h("div", { class: "vs" }, h("b", {}, home), h("b", {}, away)),
       h("div", {}, countdown(m))),
