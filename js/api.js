@@ -4,6 +4,7 @@
  * отсюда не отправляется — только матч, вариант и число шайб.
  */
 import "./tg-wait.js";
+import { inviteCode } from "./invite-links.js";
 
 const tg = window.Telegram && window.Telegram.WebApp;
 
@@ -54,7 +55,7 @@ export function askWriteAccess() {
 }
 
 export function startParam() {
-  return (tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param) || "";
+  return inviteCode(tg?.initDataUnsafe?.start_param, location.search);
 }
 
 let offsetMs = 0;
